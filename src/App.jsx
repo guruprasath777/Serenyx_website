@@ -10,6 +10,7 @@ import Pricing from './components/Pricing.jsx';
 import Faq from './components/Faq.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+import { showWork } from './data/site.js';
 
 export default function App() {
   // Choosing a package in Pricing fills it in on the contact form.
@@ -25,7 +26,7 @@ export default function App() {
         <Hero />
         <Statement />
         <Services />
-        <Works />
+        {showWork && <Works />}
         <Pricing onChoose={setChosen} />
         <Faq />
         <Contact chosen={chosen} onChoose={setChosen} />

@@ -1,6 +1,9 @@
+// The portfolio is hidden for now. Set to true to bring back the section and its links.
+export const showWork = false;
+
 export const navLinks = [
   { href: '#services', label: 'Services' },
-  { href: '#works', label: 'Work' },
+  ...(showWork ? [{ href: '#works', label: 'Work' }] : []),
   { href: '#pricing', label: 'Pricing' },
   { href: '#questions', label: 'Questions' },
 ];
