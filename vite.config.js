@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// GitHub Pages serves a project repo from /<repo>/, so every asset URL needs
-// that prefix. Kept in one place: change it here if the repo is renamed or
-// moved to a custom domain (for a domain, set base back to '/').
+// Relative asset URLs, so one build works at a domain's root (Netlify, Vercel)
+// and under /<repo>/ (GitHub Pages). This holds while the site is a single page;
+// with nested routes, switch to an absolute base.
 export default defineConfig({
-  base: '/Serenyx_website/',
+  base: './',
   plugins: [react()],
   build: {
     outDir: 'dist',
