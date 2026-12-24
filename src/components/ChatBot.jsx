@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { Eagle } from './Logo.jsx';
+import Serena from './Serena.jsx';
 import { WhatsAppIcon } from './BrandIcons.jsx';
 import { steps, handoff } from '../data/chat.js';
 import { prefersReducedMotion } from '../hooks/motion.js';
 
 const first = steps.start({});
 
-/** Guided chat. The conversation itself lives in data/chat.js. */
+/** Serena, the guided chat. The conversation itself lives in data/chat.js. */
 export default function ChatBot() {
   const [tucked, setTucked] = useState(true);
   const [open, setOpen] = useState(false);
-  const [log, setLog] = useState(() => first.say.map((text) => ({ from: 'eagle', text })));
+  const [log, setLog] = useState(() => first.say.map((text) => ({ from: 'serena', text })));
   const [step, setStep] = useState(first);
   const [answers, setAnswers] = useState({});
   const [thinking, setThinking] = useState(false);
@@ -61,7 +61,7 @@ export default function ChatBot() {
       () => {
         setThinking(false);
         setStep(to);
-        setLog((l) => [...l, ...to.say.map((t) => ({ from: 'eagle', text: t }))]);
+        setLog((l) => [...l, ...to.say.map((t) => ({ from: 'serena', text: t }))]);
         setWinking(true);
         later(() => setWinking(false), 260);
       },
@@ -89,9 +89,9 @@ export default function ChatBot() {
         onClick={() => setOpen(true)}
       >
         <span className="chat-badge">
-          <Eagle />
+          <Serena />
         </span>
-        Ask us
+        Ask Serena
       </button>
 
       <section
@@ -99,17 +99,17 @@ export default function ChatBot() {
         ref={panelRef}
         className={`chat${open ? ' is-open' : ''}`}
         role="dialog"
-        aria-label="Chat with Serenyx"
+        aria-label="Chat with Serena, the Serenyx assistant"
         tabIndex={-1}
         onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
       >
         <header>
-          <span className={`chat-badge${winking ? ' is-nodding' : ''}`}>
-            <Eagle winking={winking} />
+          <span className="chat-badge">
+            <Serena winking={winking} />
           </span>
           <p>
-            <strong>Ask Serenyx</strong>
-            <span>Prices, questions and quotes</span>
+            <strong>Serena</strong>
+            <span>Serenyx chat assistant</span>
           </p>
           <button type="button" onClick={() => setOpen(false)}>
             Close
@@ -123,7 +123,7 @@ export default function ChatBot() {
             </p>
           ))}
           {thinking && (
-            <p className="bubble from-eagle dots" aria-hidden="true">
+            <p className="bubble from-serena dots" aria-hidden="true">
               <i />
               <i />
               <i />

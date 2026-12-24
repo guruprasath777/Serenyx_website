@@ -4,7 +4,7 @@ import { packages, faqs, contact } from './site.js';
    site.js, so the chat can't drift from what the page says.
 
    A step is a function of the answers so far, returning:
-     say      lines the eagle sends
+     say      lines Serena sends
      options  replies to tap: { label, next, set? }  (set merges into answers)
      input    a free-text reply instead: { name, label, next, skip }
      send     show the WhatsApp / email buttons, built from the answers */
@@ -44,7 +44,7 @@ const askable = (except) => [
 
 export const steps = {
   start: () => ({
-    say: ['Hi, I am the Serenyx eagle. What can I help you with?'],
+    say: ["Hi, I'm Serena, the Serenyx chat assistant. What can I help you with?"],
     options: menu,
   }),
   menu: () => ({ say: ['Sure. What would you like to do?'], options: menu }),

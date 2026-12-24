@@ -989,22 +989,25 @@ input[type='range'] {
   transform: scale(0);
   transition: transform 0.3s var(--snap), visibility 0s 0.3s;
 }
-/* The logo in its own colours needs white behind it: its green is the button's. */
 .chat-badge {
   flex: none;
   display: grid;
   place-items: center;
-  width: 3.4rem;
+  width: 3.8rem;
   height: 100%;
   background: var(--white);
+  overflow: hidden;
 }
 .chat-badge svg {
-  height: 3.3rem;
-  width: auto;
-  transition: transform 0.2s var(--snap);
+  align-self: end;
+  width: 100%;
 }
-.chat-badge.is-nodding svg {
-  transform: rotate(9deg);
+.serena-head {
+  transform-origin: 60px 92px;
+  transition: transform 0.25s var(--snap);
+}
+.is-nodding .serena-head {
+  transform: rotate(-6deg);
 }
 @media (hover: hover) {
   .chat-launcher:hover {
@@ -1089,7 +1092,7 @@ input[type='range'] {
 .bubble:first-child {
   margin-top: auto;
 }
-.from-eagle {
+.from-serena {
   align-self: flex-start;
   background: var(--sky);
   border-radius: 2px 1.1rem 1.1rem 1.1rem;
@@ -1218,10 +1221,8 @@ input[type='range'] {
     padding-block: 0.2rem;
   }
   .chat header .chat-badge {
+    width: 2.8rem;
     height: 2.8rem;
-  }
-  .chat header svg {
-    height: 2.5rem;
   }
 }
 
