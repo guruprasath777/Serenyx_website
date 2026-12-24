@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { EagleBust } from './Logo.jsx';
+import { Eagle } from './Logo.jsx';
 import { WhatsAppIcon } from './BrandIcons.jsx';
 import { steps, handoff } from '../data/chat.js';
 import { prefersReducedMotion } from '../hooks/motion.js';
@@ -88,8 +88,10 @@ export default function ChatBot() {
         aria-controls="chat"
         onClick={() => setOpen(true)}
       >
-        <EagleBust />
-        <span>Ask us</span>
+        <span className="chat-badge">
+          <Eagle />
+        </span>
+        Ask us
       </button>
 
       <section
@@ -102,7 +104,9 @@ export default function ChatBot() {
         onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
       >
         <header>
-          <EagleBust winking={winking} />
+          <span className={`chat-badge${winking ? ' is-nodding' : ''}`}>
+            <Eagle winking={winking} />
+          </span>
           <p>
             <strong>Ask Serenyx</strong>
             <span>Prices, questions and quotes</span>

@@ -973,29 +973,37 @@ input[type='range'] {
   z-index: 40;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  height: 3.75rem;
-  padding: 0 1.3rem 0 0.7rem;
+  gap: 0.8rem;
+  height: 4rem;
+  padding: 0 1.3rem 0 0;
+  overflow: hidden;
   background: var(--green);
-  border: 2px solid var(--white);
+  border: 2px solid var(--ink);
   border-radius: var(--feather);
   font-weight: 650;
   /* Visible at once when it returns, so closing the chat can hand focus back. */
   transition: transform 0.3s var(--snap);
-}
-.chat-launcher svg {
-  width: 3rem;
-  height: 2.7rem;
 }
 .chat-launcher.is-tucked {
   visibility: hidden;
   transform: scale(0);
   transition: transform 0.3s var(--snap), visibility 0s 0.3s;
 }
-.bust {
+/* The logo in its own colours needs white behind it: its green is the button's. */
+.chat-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 100%;
+  background: var(--white);
+}
+.chat-badge svg {
+  height: 3.3rem;
+  width: auto;
   transition: transform 0.2s var(--snap);
 }
-.bust.is-nodding {
+.chat-badge.is-nodding svg {
   transform: rotate(9deg);
 }
 @media (hover: hover) {
@@ -1038,10 +1046,9 @@ input[type='range'] {
   padding: 0.7rem 1rem;
   background: var(--green);
 }
-.chat header svg {
-  flex: none;
-  width: 3.6rem;
-  height: 3.2rem;
+.chat header .chat-badge {
+  height: 3.9rem;
+  border-radius: 2px 1rem 2px 1rem;
 }
 .chat header p {
   line-height: 1.25;
@@ -1050,7 +1057,7 @@ input[type='range'] {
   display: block;
   font-stretch: 118%;
 }
-.chat header span {
+.chat header p span {
   font-size: 0.92rem;
 }
 .chat header button {
@@ -1210,9 +1217,11 @@ input[type='range'] {
   .chat header {
     padding-block: 0.2rem;
   }
+  .chat header .chat-badge {
+    height: 2.8rem;
+  }
   .chat header svg {
-    width: 2.2rem;
-    height: 2.2rem;
+    height: 2.5rem;
   }
 }
 

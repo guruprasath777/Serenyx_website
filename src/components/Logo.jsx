@@ -38,29 +38,6 @@ export function Eagle({ scatter = 0, winking = false, ink = INK, className, titl
   );
 }
 
-const bustParts = eagleParts.filter((p) => ['head', 'eye', 'body', 'wing3', 'wing2'].includes(p.g));
-
-/** Head and shoulder, for the chat. Drawn for green: the logo's green goes white. */
-export function EagleBust({ winking = false }) {
-  return (
-    <svg
-      viewBox="432 262 345 310"
-      className={`bust${winking ? ' is-nodding' : ''}`}
-      fillRule="evenodd"
-      aria-hidden="true"
-    >
-      {bustParts.map((p, i) => (
-        <path
-          key={i}
-          d={p.d}
-          fill={p.tone === 'green' ? '#fff' : INK}
-          className={p.g === 'eye' ? `eye${winking ? ' is-winking' : ''}` : undefined}
-        />
-      ))}
-    </svg>
-  );
-}
-
 export function Wordmark({ ink = INK, className }) {
   return (
     <svg viewBox={WORDMARK_VIEWBOX} className={className} role="img" aria-label="Serenyx">
