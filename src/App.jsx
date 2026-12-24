@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import Nav from './components/Nav.jsx';
-import FloatingActions from './components/FloatingActions.jsx';
+import ChatBot from './components/ChatBot.jsx';
 import Hero from './components/Hero.jsx';
 import Statement from './components/Statement.jsx';
 import Services from './components/Services.jsx';
@@ -31,7 +31,7 @@ export default function App() {
         <Contact chosen={chosen} onChoose={setChosen} />
       </main>
       <Footer />
-      <FloatingActions />
+      <ChatBot />
     </>
   );
 }
