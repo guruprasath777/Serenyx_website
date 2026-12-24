@@ -1,91 +1,68 @@
 import { useEffect, useState } from 'react';
-import { Menu } from 'lucide-react';
 import { navLinks } from '../data/site.js';
-import eagle from '../../Asserts/web/serenyx-eagle.png';
-import wordmark from '../../Asserts/web/serenyx-wordmark.png';
+import { Eagle, Wordmark } from './Logo.jsx';
 
 export default function Nav() {
-  const [shrunk, setShrunk] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
 
+  // Gets out of the way while reading down, returns as soon as you scroll up.
   useEffect(() => {
-    const onScroll = () => setShrunk(window.scrollY > 50);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > 40);
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 400);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const cls = ['nav', solid && 'is-solid', hidden && !open && 'is-hidden', open && 'is-open'];
+
   return (
-    <nav
-      id="main-nav"
-      className={`fixed w-full z-50 glass border-b border-emerald-100 h-20${shrunk ? ' nav-shrunk' : ''}`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-        <div className="flex justify-between h-full items-center">
-          <a href="#home" className="flex items-center group" aria-label="Serenyx home">
-            <img
-              src={eagle}
-              alt=""
-              className="h-10 md:h-12 w-auto object-contain mr-3 transition-transform group-hover:scale-110"
-            />
-            <span className="flex flex-col">
-              <img src={wordmark} alt="SERENYX" className="h-6 md:h-8 w-auto object-contain" />
-              <span className="text-[6px] md:text-[8px] tracking-[0.4em] uppercase font-bold text-emerald-700">
-                Digital Solutions
-              </span>
-            </span>
-          </a>
+    <header className={cls.filter(Boolean).join(' ')}>
+      <a href="#home" className="nav-logo" aria-label="Serenyx, back to top" onClick={() => setOpen(false)}>
+        <Eagle className="nav-eagle" />
+        <Wordmark className="nav-word" />
+      </a>
 
-          <div className="hidden md:flex space-x-8 font-medium items-center">
-            {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-emerald-700 transition">
-                {l.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              className="bg-emerald-700 text-white px-5 py-2 rounded-lg hover:bg-emerald-800 transition shadow-md"
-            >
-              Get Started
-            </a>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            className="md:hidden text-emerald-700 p-1"
-          >
-            <Menu className="w-7 h-7" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-
-      <div
-        id="mobile-menu"
-        hidden={!menuOpen}
-        className="md:hidden bg-white border-b px-4 py-6 space-y-4 shadow-xl"
+      <button
+        type="button"
+        className="nav-toggle"
+        aria-expanded={open}
+        aria-controls="site-menu"
+        onClick={() => setOpen((o) => !o)}
       >
+        {open ? 'Close' : 'Menu'}
+      </button>
+
+      <nav id="site-menu" className="nav-links" aria-label="Main">
         {navLinks.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            onClick={() => setMenuOpen(false)}
-            className="block text-lg font-semibold"
-          >
+          <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
             {l.label}
           </a>
         ))}
-        <a
-          href="#contact"
-          onClick={() => setMenuOpen(false)}
-          className="block w-full text-center bg-emerald-700 text-white py-3 rounded-xl font-bold"
-        >
-          Get Started
+        <a href="#contact" className="btn btn-ink" onClick={() => setOpen(false)}>
+          Start a project
         </a>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }
